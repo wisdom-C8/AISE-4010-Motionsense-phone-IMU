@@ -23,7 +23,7 @@ The final test subjects are reserved for evaluation after model selection and ch
 
 ## 3. Setup
 
-Clone the repository and open its root directory in VS Code or a terminal. During Stage 3 development, use the `stage-3` branch; for final reproduction, use the exact submitted commit specified below.
+Clone the repository and open its root directory in VS Code or a terminal. For final reproduction, use the exact submitted commit specified below in the `stage-3` branch.
 
 On Windows (PowerShell):
 
