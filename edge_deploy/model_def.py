@@ -1,4 +1,8 @@
-"""Model definition shared by the notebook, compile_trt.py and infer.py (copied from AISE4010_Project_Group8.ipynb)."""
+"""Model definitions shared by the notebook, compile_trt.py and infer.py (copied from AISE4010_Project_Group8.ipynb).
+
+Contains every architecture the edge pipeline can deploy (TCN, RNN / LSTM / GRU); which one is used is stored in the
+weights file, which is converted from the main notebook's checkpoint by TensorRT_Edge_Deployment.ipynb.
+"""
 import torch
 import torch.nn as nn
 
@@ -8,9 +12,6 @@ CLASSES = ["dws", "jog", "sit", "std", "ups", "wlk"]
 CHANNELS = (["attitude.roll", "attitude.pitch", "attitude.yaw"]
             + [f"{sensor}.{axis}" for sensor in ("gravity", "rotationRate", "userAcceleration") for axis in "xyz"])
 N_CLASSES, N_CHANNELS = len(CLASSES), len(CHANNELS)
-
-# Best model of the notebook (untuned TCN: pseudo-test accuracy 0.848, macro-F1 0.823) = the default TCN() settings.
-BEST_CONFIG = {"channels": 32, "kernel": 5, "dropout": 0.1}
 
 
 class CausalBlock(nn.Module):
@@ -46,9 +47,30 @@ class TCN(nn.Module):
         return self.head(self.blocks(x)[:, :, -1])      # features at the last (current) time step
 
 
+class RecurrentNet(nn.Module):
+    CELLS = {"RNN": nn.RNN, "LSTM": nn.LSTM, "GRU": nn.GRU}
+
+    def __init__(self, cell="LSTM", hidden=64, layers=1, dropout=0.1):
+        super().__init__()
+        self.rnn = self.CELLS[cell](N_CHANNELS, hidden, num_layers=layers, batch_first=True,
+                                    dropout=dropout if layers > 1 else 0.0)   # dropout between stacked layers
+        self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(hidden, N_CLASSES))
+
+    def forward(self, x):          # x: (batch, N_CHANNELS, WINDOW)
+        out, _ = self.rnn(x.transpose(1, 2))          # (batch, WINDOW, hidden)
+        return self.head(out[:, -1])                  # hidden state at the last (current) time step
+
+
+ARCHITECTURES = {"TCN": TCN, "RNN": RecurrentNet, "LSTM": RecurrentNet, "GRU": RecurrentNet}
+
+
+def build_model(architecture, config):
+    return ARCHITECTURES[architecture](**config)
+
+
 def load_checkpoint(path, device="cpu"):
     """-> (eval-mode model, mu (C,1), sigma (C,1) as float32 numpy) from the file written by the notebook."""
     ckpt = torch.load(path, map_location="cpu", weights_only=False)
-    model = TCN(**ckpt["config"])
+    model = build_model(ckpt["architecture"], ckpt["config"])
     model.load_state_dict(ckpt["state_dict"])
     return model.to(device).eval(), ckpt["mu"], ckpt["sigma"]
