@@ -8,6 +8,7 @@ A_DeviceMotion_data_split/
 
 # Local tooling / editor
 .claude/
+.claude-flow/
 
 # Python
 __pycache__/
@@ -16,3 +17,7 @@ __pycache__/
 .venv/
 .vscode/
 venv/
+
+# Generated edge bundle (rebuilt by TensorRT_Edge_Deployment.ipynb)
+edge_deploy.zip
+edge_deploy/__pycache__/
