@@ -139,3 +139,12 @@ Wisdom Chen (wisdom-C8), Andrew Liang (aliang63) and Jamison (jchan963 / Jams475
 
 - M. Malekzadeh, R. G. Clegg, A. Cavallaro and H. Haddadi, "Mobile Sensor Data Anonymization," in *Proc. International Conference on Internet of Things Design and Implementation (IoTDI)*, 2019. Dataset: https://github.com/mmalekzadeh/motion-sense
 - Libraries: NumPy, pandas, SciPy, Matplotlib, scikit-learn, statsmodels, PyTorch, ONNX / ONNX Runtime, NVIDIA TensorRT.
+
+## AI Disclosure
+
+In line with the course policy on generative-AI tools, the group discloses the following use of AI assistance:
+
+- **Claude Code with claude-flow (ruvnet)** helped write and commit some of the notebook code. Those commits carry a `Co-Authored-By: claude-flow <ruv@ruv.net>` line in the Git history.
+- **Claude Code** also helped with final repository clean-up: merging branches, removing stale files, and writing this README and `data/README.md`.
+
+All modelling decisions, experiments and results were directed, run and checked by the group. Every member reviewed the AI-assisted work and can explain it.
