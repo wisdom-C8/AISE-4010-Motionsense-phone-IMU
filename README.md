@@ -133,7 +133,7 @@ The TensorRT engine is tied to the device's GPU and TensorRT version, so only th
 
 ## Contributors
 
-Wisdom Chen (wisdom-C8), Andrew Liang (aliang63) and Jamison (jchan963 / Jams4757). The notebook's Contribution Log lists what each member did. Some of Wisdom Chen's commits were made with the claude-flow (ruvnet) AI tool and include a `Co-Authored-By: claude-flow <ruv@ruv.net>` line, so GitHub may show *ruvnet* as a contributor. ruvnet is a tool, not a group member.
+Wisdom Chen (wisdom-C8), Andrew Liang (aliang63) and Jamison (jchan963 / Jams4757). Some of Wisdom Chen's commits were made with the claude-flow (ruvnet) AI tool and include a `Co-Authored-By: claude-flow <ruv@ruv.net>` line, so GitHub may show *ruvnet* as a contributor. ruvnet is a tool, not a group member.
 
 ## References
 
