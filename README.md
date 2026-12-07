@@ -142,9 +142,6 @@ Wisdom Chen (wisdom-C8), Andrew Liang (aliang63) and Jamison (jchan963 / Jams475
 
 ## AI Disclosure
 
-In line with the course policy on generative-AI tools, the group discloses the following use of AI assistance:
-
-- **Claude Code with claude-flow (ruvnet)** helped write and commit some of the notebook code. Those commits carry a `Co-Authored-By: claude-flow <ruv@ruv.net>` line in the Git history.
-- **Claude Code** also helped with final repository clean-up: merging branches, removing stale files, and writing this README and `data/README.md`.
+In line with the course policy on generative-AI tools, the group discloses that all members used AI assistants during the project. They were used to help write and debug code, draft documentation, and organize the repository. Some commits made with the claude-flow (ruvnet) tool include a `Co-Authored-By: claude-flow <ruv@ruv.net>` line in the Git history.
 
 All modelling decisions, experiments and results were directed, run and checked by the group. Every member reviewed the AI-assisted work and can explain it.
