@@ -27,6 +27,7 @@ The untuned LSTM reached a higher final-test macro-F1 (92.28%), but the finalist
 .
 ├── AISE4010_Project_Group8.ipynb     # Main notebook: data, all models, HPO, final evaluation, analysis
 ├── TensorRT_Edge_Deployment.ipynb    # Optional Jetson bonus: exports the locked model and builds edge_deploy/
+├── plots.ipynb                       # Supplementary exploratory analysis (see note below)
 ├── data/README.md                    # Dataset description and download instructions
 ├── models/stage3/
 │   ├── neural_models.pt              # Saved checkpoints of all neural models + locked finalist
@@ -36,6 +37,8 @@ The untuned LSTM reached a higher final-test macro-F1 (92.28%), but the finalist
 │   └── setup_env.sh, compile_trt.py, infer.py
 └── requirements.txt
 ```
+
+`AISE4010_Project_Group8.ipynb` is the single authoritative notebook: every graded model, result, table and figure comes from it. `plots.ipynb` is a supplementary exploration notebook used early in the project to inspect the raw signals (ACF/PACF, seasonal differencing, per-activity signatures). It is not part of the run order or the reported results. To use it, change the settings in its **Inputs** cell and run all cells.
 
 ## Dataset
 
@@ -127,6 +130,10 @@ The TensorRT engine is tied to the device's GPU and TensorRT version, so only th
 - Repository: https://github.com/wisdom-C8/AISE-4010-Motionsense-phone-IMU
 - Final submission: latest commit on `main` (identical to `stage-3`); the submitted hash is reported with the course submission.
 - Notebook results were produced at commit `97191283a57220fbe708758ca645406338a08435` on `stage-3` (recorded in Table S3-15). Later commits did not change any code cell of the main notebook; they updated documentation, markdown text and the edge-deployment files.
+
+## Contributors
+
+Wisdom Chen (wisdom-C8), Andrew Liang (aliang63) and Jamison (jchan963 / Jams4757). The notebook's Contribution Log lists what each member did. Some of Wisdom Chen's commits were made with the claude-flow (ruvnet) AI tool and include a `Co-Authored-By: claude-flow <ruv@ruv.net>` line, so GitHub may show *ruvnet* as a contributor. ruvnet is a tool, not a group member.
 
 ## References
 
