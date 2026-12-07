@@ -23,9 +23,8 @@ https://raw.githubusercontent.com/mmalekzadeh/motion-sense/master/data/A_DeviceM
 
 ## Data Setup
 
-1. Use the A_DeviceMotion_data.zip included in the repository root,
-   or download it using the link above.
-2. Extract the ZIP file.
+1. Download the A_DeviceMotion_data.zip file using the link above.
+2. Extract the downloaded ZIP file.
 3. Place the A_DeviceMotion_data folder in the root directory
    of the project repository.
 4. Ensure that the CSV files are located directly inside their
@@ -84,9 +83,10 @@ raw dataset.
 
 ## Data Storage
 
-Only the original A_DeviceMotion_data.zip archive is committed.
-The extracted A_DeviceMotion_data folder and the generated
-A_DeviceMotion_data_split folder are git-ignored.
+The raw dataset (A_DeviceMotion_data.zip and the extracted
+A_DeviceMotion_data folder) and the generated
+A_DeviceMotion_data_split folder are not committed to the
+repository; they are git-ignored.
 
 Refer to the root README.md for environment setup and
 notebook execution instructions.

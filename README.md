@@ -26,10 +26,8 @@ The untuned LSTM reached a higher final-test macro-F1 (92.28%), but the finalist
 ```text
 .
 ├── AISE4010_Project_Group8.ipynb     # Main notebook: data, all models, HPO, final evaluation, analysis
-├── TensorRT_Edge_Deployment.ipynb    # Converts the locked model to ONNX and builds edge_deploy/
-├── plots.ipynb                       # Exploratory data analysis (ACF/PACF, seasonal differencing)
-├── A_DeviceMotion_data.zip           # MotionSense DeviceMotion dataset (extract before running)
-├── data/README.md                    # Dataset description and setup
+├── TensorRT_Edge_Deployment.ipynb    # Optional Jetson bonus: exports the locked model and builds edge_deploy/
+├── data/README.md                    # Dataset description and download instructions
 ├── models/stage3/
 │   ├── neural_models.pt              # Saved checkpoints of all neural models + locked finalist
 │   └── smoke_test.pt                 # Smoke-test fixture (32 windows + reference outputs)
@@ -69,7 +67,7 @@ Install a PyTorch build that matches your hardware (see [pytorch.org](https://py
 
 ### Data placement
 
-Extract the included `A_DeviceMotion_data.zip` (or download it from the [original source](https://raw.githubusercontent.com/mmalekzadeh/motion-sense/master/data/A_DeviceMotion_data.zip)) so that the repository root contains `A_DeviceMotion_data/` directly:
+The raw data is not committed. Download [`A_DeviceMotion_data.zip`](https://raw.githubusercontent.com/mmalekzadeh/motion-sense/master/data/A_DeviceMotion_data.zip) from the official MotionSense repository and extract it so that the repository root contains `A_DeviceMotion_data/` directly:
 
 ```text
 A_DeviceMotion_data/
@@ -81,7 +79,7 @@ A_DeviceMotion_data/
     ...
 ```
 
-There should be 15 trial folders and 360 CSV files, with no extra nested `A_DeviceMotion_data/` folder. The notebook generates the subject splits (`A_DeviceMotion_data_split/`) itself; the extracted data and generated splits are git-ignored.
+There should be 15 trial folders and 360 CSV files, with no extra nested `A_DeviceMotion_data/` folder. The notebook generates the subject splits (`A_DeviceMotion_data_split/`) itself; the archive, extracted data and generated splits are all git-ignored.
 
 ## Running the Notebook
 
@@ -104,7 +102,11 @@ All hyperparameter selection uses the validation set only; the final test subjec
 
 **Smoke test (no retraining).** To verify the saved model without retraining, run the imports, model definitions, checkpoint-reload utilities and the cells under *Reproducibility and Smoke Testing*. It reloads the finalist from `models/stage3/neural_models.pt` on the CPU, checks the checkpoint hash, and reproduces the reference logits and predictions stored in `models/stage3/smoke_test.pt`.
 
-**Tested environment:** Windows 11, Python 3.12.14, PyTorch 2.14.0 (CUDA 13.0), NVIDIA GeForce RTX 4070 Laptop GPU (8 GB), random seed 42. Runtime depends on hardware; the grid searches dominate (the Transformer search alone took ~53 minutes on this GPU). Small numerical differences across hardware and library versions are expected.
+## Expected Runtime
+
+Measured on the tested environment below, model training and grid searches take about **80 minutes** in total (Transformer grid search 3,162 s, LSTM 629 s, CNN 329 s, MLP 197 s, plus ~6 minutes of single-model training). With data loading, windowing and the analysis sections, plan for roughly **1.5 hours** for a full top-to-bottom run on a comparable GPU; a CPU-only run is much slower. The smoke test alone takes under a second.
+
+**Tested environment:** Windows 11, Python 3.12.14, PyTorch 2.14.0 (CUDA 13.0), NVIDIA GeForce RTX 4070 Laptop GPU (8 GB), random seed 42 (full list in Table S3-14 of the notebook). Small numerical differences across hardware and library versions are expected.
 
 ## Edge Deployment (TensorRT)
 
@@ -119,3 +121,14 @@ python infer.py --torch --trt    # accuracy, macro-F1, latency and agreement on 
 ```
 
 The TensorRT engine is tied to the device's GPU and TensorRT version, so only the ONNX file is shipped and the engine is compiled on the target. See the notebook's last section for upload and troubleshooting notes.
+
+## Final Commit
+
+- Repository: https://github.com/wisdom-C8/AISE-4010-Motionsense-phone-IMU
+- Final submission: latest commit on `main` (identical to `stage-3`); the submitted hash is reported with the course submission.
+- Notebook results were produced at commit `97191283a57220fbe708758ca645406338a08435` on `stage-3` (recorded in Table S3-15). Later commits did not change any code cell of the main notebook; they updated documentation, markdown text and the edge-deployment files.
+
+## References
+
+- M. Malekzadeh, R. G. Clegg, A. Cavallaro and H. Haddadi, "Mobile Sensor Data Anonymization," in *Proc. International Conference on Internet of Things Design and Implementation (IoTDI)*, 2019. Dataset: https://github.com/mmalekzadeh/motion-sense
+- Libraries: NumPy, pandas, SciPy, Matplotlib, scikit-learn, statsmodels, PyTorch, ONNX / ONNX Runtime, NVIDIA TensorRT.
